@@ -1,0 +1,91 @@
+# Версія синтаксису Docker Compose (3.8 - одна з найновіших стабільних версій)
+version: '3.8'
+
+# Секція services - тут описуються всі контейнери які будуть запущені
+services:
+  
+  # Перший сервіс - веб-сервер
+  web:
+    # Використовуємо готовий образ nginx (веб-сервер) на базі Alpine Linux
+    image: nginx:alpine
+    
+    # Задаємо ім'я контейнера (інакше буде згенеровано автоматично)
+    container_name: my-web
+    
+    # Прокидання портів: "порт_на_хості:порт_в_контейнері"
+    # Звертаємось до localhost:8080, а nginx слухає на порту 80 всередині контейнера
+    ports:
+      - "8080:80"
+    
+    # Монтування директорій: "./локальна_папка:/шлях_в_контейнері"
+    # Файли з папки ./web будуть доступні в контейнері за шляхом /usr/share/nginx/html
+    volumes:
+      - ./web:/usr/share/nginx/html
+    
+    # Залежності: цей сервіс запуститься тільки після запуску сервісу api
+    depends_on:
+      - api
+    
+    # Підключення до мережі (дозволяє контейнерам спілкуватись між собою)
+    networks:
+      - app-network
+
+  # Другий сервіс - API сервер
+  api:
+    # Використовуємо Apache HTTP Server (httpd) на базі Alpine Linux
+    image: httpd:alpine
+    
+    # Ім'я контейнера для API
+    container_name: my-api
+    
+    # API буде доступний на порту 8081 хоста, всередині працює на 80
+    ports:
+      - "8081:80"
+    
+    # Локальна папка ./api монтується в контейнер як корінь веб-сервера
+    volumes:
+      - ./api:/usr/local/apache2/htdocs
+    
+    # Підключаємо до тієї ж мережі що й web
+    networks:
+      - app-network
+
+  # Третій сервіс - база даних
+  db:
+    # PostgreSQL база даних на Alpine Linux
+    image: postgres:alpine
+    
+    # Ім'я контейнера для бази даних
+    container_name: my-db
+    
+    # Змінні середовища для налаштування PostgreSQL
+    environment:
+      # Ім'я користувача БД
+      POSTGRES_USER: student
+      # Пароль користувача БД
+      POSTGRES_PASSWORD: password123
+      # Назва бази даних яка буде створена
+      POSTGRES_DB: myapp
+    
+    # Named volume для збереження даних БД (дані не втратяться при видаленні контейнера)
+    # db-data - це ім'я volume, яке оголошене нижче в секції volumes
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    
+    # Підключаємо до мережі (БД буде доступна іншим сервісам по імені "db")
+    networks:
+      - app-network
+
+# Секція volumes - оголошення named volumes для збереження даних
+volumes:
+  # Створюємо volume з ім'ям db-data
+  # Docker сам керує де зберігаються ці дані на хості
+  db-data:
+
+# Секція networks - оголошення мереж для з'єднання контейнерів
+networks:
+  # Створюємо мережу з ім'ям app-network
+  app-network:
+    # Тип мережі bridge - стандартний тип для з'єднання контейнерів на одному хості
+    driver: bridge
+

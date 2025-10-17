@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Compose Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+        }
+        .services {
+            margin-top: 30px;
+        }
+        .service {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐳 Docker Compose Demo</h1>
+        <p>Це веб-сервіс (nginx) який працює в Docker Compose</p>
+        
+        <div class="services">
+            <h2>📋 Запущені сервіси:</h2>
+            
+            <div class="service">
+                <h3>🌐 Web (nginx)</h3>
+                <p>Порт: 8080</p>
+                <p>Ви зараз тут!</p>
+            </div>
+            
+            <div class="service">
+                <h3>🔌 API (httpd)</h3>
+                <p>Порт: 8081</p>
+                <button onclick="window.open('http://localhost:8081', '_blank')">
+                    Відкрити API
+                </button>
+            </div>
+            
+            <div class="service">
+                <h3>🗄️ Database (PostgreSQL)</h3>
+                <p>Порт: 5432 (внутрішній)</p>
+                <p>User: student | DB: myapp</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <p>✅ Всі сервіси з'єднані через мережу <strong>app-network</strong></p>
+        </div>
+    </div>
+</body>
+</html>
+
